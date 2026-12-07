@@ -22,8 +22,8 @@ Pass options in the optional argument of `\usepackage`:
 \usepackage[
   language=british,
   minted=true,
-  gobble=4,
-  tabsize=4
+  code/gobble=4,
+  code/tabsize=4
 ]{paper-utils}
 ```
 
@@ -32,16 +32,17 @@ Pass options in the optional argument of `\usepackage`:
 | `language` | `english` | Language loaded by babel |
 | `verbatim` | `true` | Enable plain code environments through fvextra |
 | `minted` | `false` | Enable highlighted Prolog environments; overrides verbatim |
-| `gobble` | `0` | Number of leading characters removed from each code line |
-| `tabsize` | `4` | Display width of tabs in code |
-| `box-border` | `black` | Border colour for `\framedbox` |
-| `box-background` | `white` | Background colour for `\framedbox` |
+| `code/gobble` | `4` | Number of leading characters removed from each code line |
+| `code/tabsize` | `4` | Display width of tabs in code |
+| `code/fontsize` | `\small` | Font size for code blocks |
+| `box/border` | `black` | Border colour for `\framedbox` |
+| `box/background` | `white` | Background colour for `\framedbox` |
 | `biblatex` | `true` | Load biblatex with the default bibliography settings |
 | `acro` | `true` | Enable acronyms and title-case commands |
 | `changes` | `true` | Load revision commands |
 | `todonotes` | `true` | Load margin notes and the list of todos |
 | `caption` | `true` | Load caption with the default caption settings |
-| `acro-reset-level` | empty | Heading command that resets acronym usage |
+| `acro/reset-level` | empty | Heading command that resets acronym usage |
 
 ### Optional bibliography and acronyms
 
@@ -53,17 +54,17 @@ Set either option to `false` to skip that feature. For example:
 
 With `biblatex=false`, you can load your own bibliography package or
 configure biblatex separately. With `acro=false`, `paper-utils` skips
-acro, its title-case commands and the reset configured by `acro-reset-level`.
+acro, its title-case commands and the reset configured by `acro/reset-level`.
 
 ### Acronyms
 
 Declare your acronyms with `\DeclareAcronym` and use them with `\ac`.
 Automatic resets are off by default. To reset acronym usage before each
 section so that the next use takes the first-use form again, set
-`acro-reset-level=section`:
+`acro/reset-level=section`:
 
 ```latex
-\usepackage[acro-reset-level=section]{paper-utils}
+\usepackage[acro/reset-level=section]{paper-utils}
 ```
 
 ### `language`
@@ -103,15 +104,15 @@ to your TeX distribution. With minted 2, install Pygments and compile with
 starred form, for example `\begin{codenum*}{firstnumber=1}`. With verbatim, use
 `\begin{codenum}[firstnumber=1]`.
 
-### `gobble`
+### `code/gobble`
 
 Set the number of characters to remove from the start of every code line.
-The default, `0`, preserves the input. Use `4` when each line has four extra
-leading spaces, or `1` for one leading tab. This removes indentation added to
+The default, `4`, removes four leading characters. Use `0` to preserve the
+input, or `1` for one leading tab. This removes indentation added to
 align code within the LaTeX source; indentation beyond that prefix remains.
 
 ```latex
-\usepackage[gobble=4]{paper-utils}
+\usepackage[code/gobble=4]{paper-utils}
 % ...
 \begin{code}
     application(AppId, [Functions], [Services]).
@@ -123,21 +124,30 @@ not indentation levels: it can remove code if a line has less indentation than
 expected. Use a non-negative integer supported by the selected backend.
 The setting applies to both `code` and `codenum`, with either backend.
 
-### `tabsize`
+### `code/tabsize`
 
 Set a positive integer for the display width of tabs, measured in character
 spaces. The default is `4`. This changes how remaining tabs are displayed;
 it does not remove indentation or change ordinary spaces.
 
 ```latex
-\usepackage[gobble=1,tabsize=4]{paper-utils}
+\usepackage[code/gobble=1,code/tabsize=4]{paper-utils}
 ```
 
 For input with one extra leading tab, this removes that tab and displays
-remaining tabs with width four. Like `gobble`, the setting applies to both code
+remaining tabs with width four. Like `code/gobble`, the setting applies to both code
 environments and both backends. Neither option affects inline `\verb` or `\texttt`.
 
-### `box-border` and `box-background`
+### `code/fontsize`
+
+Set the font size for `code` and `codenum` with either `verbatim` or
+`minted`. The default is `\small`. To use a smaller size:
+
+```latex
+\usepackage[code/fontsize=\footnotesize]{paper-utils}
+```
+
+### `box/border` and `box/background`
 
 These options set the two colours passed to `\fcolorbox`: border first,
 background second. Defaults are `black` and `white`. Set either independently;
@@ -145,8 +155,8 @@ there is no automatic tint, and the text colour is unchanged.
 
 ```latex
 \usepackage[
-  box-border=babyblueeyes,
-  box-background=aliceblue
+  box/border=babyblueeyes,
+  box/background=aliceblue
 ]{paper-utils}
 \definecolor{babyblueeyes}{HTML}{A1CAF1}
 \definecolor{aliceblue}{HTML}{F0F8FF}
@@ -220,7 +230,7 @@ latexmk -xelatex biblatex.tex
 Latexmk runs Biber when the bibliography needs updating. For a manual build of
 `biblatex.tex`, run XeLaTeX, `biber biblatex`, then XeLaTeX twice. Use `latexmk -pdf`
 for pdfLaTeX or `latexmk -lualatex` for LuaLaTeX. The minted example also needs the
-external tools described above. Both code examples use `gobble=4,tabsize=4`.
+external tools described above. Both code examples use `code/gobble=4,code/tabsize=4`.
 
 ## Contact
 
