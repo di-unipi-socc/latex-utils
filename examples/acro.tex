@@ -1,0 +1,126 @@
+\documentclass{article}
+\usepackage[acro-reset-level=section]{paper-utils}
+
+\DeclareAcronym{pdf}{
+	short = PDF,
+	long = portable document format
+}
+\DeclareAcronym{api}{
+	short = API,
+	long = application programming interface,
+	short-indefinite = an,
+	long-indefinite = an
+}
+\DeclareAcronym{sql}{
+	short = SQL,
+	long = structured query language,
+	short-indefinite = an
+}
+
+\title{A Brief Guide to the \texttt{acro} package}
+\author{\href{https://pages.di.unipi.it/massa}{Jacopo Massa}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Declaring an acronym}
+\noindent
+Use \verb!\DeclareAcronym! in the preamble. The first argument is the
+identifier used in commands such as \verb!\ac{pdf}!. Set \texttt{short}
+to the abbreviation and \texttt{long} to its expanded form.
+
+\begin{verbatim}
+\DeclareAcronym{pdf}{
+  short = PDF,
+  long = portable document format
+}
+\end{verbatim}
+
+\section{First and subsequent uses}
+\noindent
+First \verb!\ac{pdf}! $\longrightarrow$ \ac{pdf}.\\
+Next \verb!\ac{pdf}! $\longrightarrow$ \ac{pdf}.\\
+Plural \verb!\acp{pdf}! $\longrightarrow$ \acp{pdf}.
+
+\section{Explicit forms}
+\noindent
+Short \verb!\acs{pdf}! $\longrightarrow$ \acs{pdf}.\\
+Long \verb!\acl{pdf}! $\longrightarrow$ \acl{pdf}.\\
+Full \verb!\acf{pdf}! $\longrightarrow$ \acf{pdf}.
+
+\section{Indefinite articles}
+\noindent
+Use \verb!\iac! to add \emph{a} or \emph{an} to the usual first-use or
+subsequent-use form. Use \verb!\iacl! to force the long form or
+\verb!\iacf! to force the full form with the short form in parentheses.
+
+\medskip
+\noindent
+First \verb!\iac{pdf}! $\longrightarrow$ \iac{pdf}.\\
+Next \verb!\iac{pdf}! $\longrightarrow$ \iac{pdf}.\\
+First \verb!\iac{api}! $\longrightarrow$ \iac{api}.\\
+Next \verb!\iac{api}! $\longrightarrow$ \iac{api}.\\
+First \verb!\iac{sql}! $\longrightarrow$ \iac{sql}.\\
+Next \verb!\iac{sql}! $\longrightarrow$ \iac{sql}.
+
+\medskip
+\noindent
+Here SQL is pronounced letter by letter. Its short form uses \emph{an},
+while its long form uses \emph{a}.
+
+\section{Title case}
+\noindent
+Use \verb!\Acl! for the long form in title case and \verb!\Acf! for the
+title-case long form followed by the original short form.\\
+\verb!\Acl{pdf}! $\longrightarrow$ \Acl{pdf}.\\
+\verb!\Acf{pdf}! $\longrightarrow$ \Acf{pdf}.
+
+\medskip
+\noindent
+For an indefinite form at the start of a sentence, capitalize the
+\texttt{I} in the command name. \verb!\Iacl! prints the article and long
+form, and \verb!\Iacf! also adds the abbreviation. Only the article is
+capitalized in these forms.\\
+\verb!\Iacl{pdf}! $\longrightarrow$ \Iacl{pdf}.\\
+\verb!\Iacf{api}! $\longrightarrow$ \Iacf{api}.
+
+\medskip
+\noindent
+Like \verb!\iac!, \verb!\Iac! switches from the full form on first use
+to the short form thereafter. The default \texttt{paper-utils} settings
+capitalize the article before the full form.\\
+First \verb!\Iac{sql}! $\longrightarrow$ \Iac{sql}.\\
+Next \verb!\Iac{sql}! $\longrightarrow$ \Iac{sql}.
+
+\medskip
+\noindent
+Use \verb!\IAcl! for the article and title-case long form,
+\verb!\IAcf! to also show the abbreviation, or \verb!\IAc! to switch
+automatically between first and subsequent uses.\\
+\verb!\IAcl{pdf}! $\longrightarrow$ \IAcl{pdf}.\\
+\verb!\IAcf{api}! $\longrightarrow$ \IAcf{api}.\\
+\acreset{sql}%
+First \verb!\IAc{sql}! $\longrightarrow$ \IAc{sql}.\\
+Next \verb!\IAc{sql}! $\longrightarrow$ \IAc{sql}.
+
+\section{Reset between sections}
+\noindent
+With the \verb!acro-reset-level=section!, \verb!\ac{pdf}!
+expands again in this section $\longrightarrow$ \ac{pdf}.
+
+\section{Printing the list of acronyms}
+\noindent
+Place \verb!\printacronyms! where you want the list to appear.
+By default, it lists the acronyms used in the document alphabetically,
+with each short form followed by its long form. Compile twice so
+\texttt{acro} can collect usage information.
+
+\medskip
+\noindent
+Use \verb!display=all! to include every declared acronym.
+Here, \verb!heading=none! lets the list use this section's heading.
+
+\printacronyms[heading=none]
+
+\end{document}

@@ -8,11 +8,17 @@
 \SetupKeyvalOptions{family=paperutilsfull,prefix=paperutilsfull@}
 \DeclareBoolOption[true]{verbatim}
 \DeclareBoolOption[false]{minted}
+\DeclareBoolOption[true]{biblatex}
+\DeclareBoolOption[true]{acro}
+\DeclareBoolOption[true]{changes}
+\DeclareBoolOption[true]{todonotes}
+\DeclareBoolOption[true]{caption}
 \DeclareStringOption[4]{gobble}
 \DeclareStringOption[4]{tabsize}
 \DeclareStringOption[english]{language}
 \DeclareStringOption[black]{box-border}
 \DeclareStringOption[white]{box-background}
+\DeclareStringOption{acro-reset-level}
 \ProcessKeyvalOptions*
 
 % Minted takes precedence, regardless of option order.
@@ -33,7 +39,9 @@
 \PassOptionsToPackage{usenames, dvipsnames, svgnames, x11names}{xcolor}
 \RequirePackage{xcolor}
 
-\RequirePackage[backend=biber, minbibnames=1, maxbibnames=20, bibstyle=ieee, citestyle=numeric-comp, mincitenames=1, maxcitenames=2, giveninits=true, uniquename=false]{biblatex}
+\ifpaperutilsfull@biblatex
+	\RequirePackage[backend=biber, minbibnames=1, maxbibnames=20, bibstyle=ieee, citestyle=numeric-comp, mincitenames=1, maxcitenames=2, giveninits=true, uniquename=false]{biblatex}
+\fi
 \RequirePackage[\paperutilsfull@language]{babel}
 \RequirePackage{siunitx}
 \sisetup{
@@ -60,20 +68,72 @@
 \newcommand{\ie}{i.e.,\,}
 \newcommand{\eg}{e.g.,\,}
 
-\PassOptionsToPackage{colorinlistoftodos}{todonotes}
-\RequirePackage{todonotes}
+\ifpaperutilsfull@todonotes
+	\PassOptionsToPackage{colorinlistoftodos}{todonotes}
+	\RequirePackage{todonotes}
+\fi
 
 
-\PassOptionsToPackage{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}{caption}
-\RequirePackage{caption}
+\ifpaperutilsfull@caption
+	\PassOptionsToPackage{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}{caption}
+	\RequirePackage{caption}
+\fi
 
 \RequirePackage{hyperref}
 \PassOptionsToPackage{capitalise, noabbrev}{cleveref}
 \RequirePackage{cleveref}
 
+\ifpaperutilsfull@acro
+	\RequirePackage{acro}
+	\RequirePackage{mfirstuc}
+	\ExplSyntaxOn
+	\cs_new_protected:Npn \paperutils_acro_titlecase:n #1
+	{
+		% Acro passes the article separately and expects sentence case for it.
+		\tl_if_head_eq_meaning:nNTF {#1} \__acro_article:nn
+		{ \text_titlecase_first:n {#1} }
+		{ \ecapitalisewords {#1} }
+	}
+	\acsetup{uppercase/cmd=\paperutils_acro_titlecase:n, uppercase/short=false}
+	\ExplSyntaxOff
+	\newcommand*{\paperutils@acro@indefinite@titlecase}[2]{%
+		\begingroup
+		\acsetup{%
+			uppercase/short=true,
+			format/replace=false,
+			format/long=\ecapitalisewords,
+			format/first-long=\ecapitalisewords
+		}%
+		#1{#2}%
+		\endgroup
+	}
+	\newcommand*{\IAcl}[1]{\paperutils@acro@indefinite@titlecase\Iacl{#1}}
+	\newcommand*{\IAcf}[1]{\paperutils@acro@indefinite@titlecase\Iacf{#1}}
+	\newcommand*{\IAc}[1]{\paperutils@acro@indefinite@titlecase\Iac{#1}}
+
+	\expandafter\ifx\csname paperutilsfull@acro-reset-level\endcsname\@empty
+	\else
+		\RequirePackage{etoolbox}
+		\AtBeginDocument{%
+			\expandafter\pretocmd\csname\csname paperutilsfull@acro-reset-level\endcsname\endcsname
+			{\acresetall}{}{%
+				\PackageError{paper-utils}{Could not attach the acronym reset}%
+				{Set acro-reset-level to a heading command defined by your document class.}%
+			}%
+		}%
+	\fi
+\fi
+
 \RequirePackage{amsthm}
 \RequirePackage{aliascnt}
-\RequirePackage{changes}
+\ifpaperutilsfull@changes
+	\ifpaperutilsfull@todonotes
+	\else
+		% The default comment markup in changes loads todonotes.
+		\PassOptionsToPackage{commentmarkup=footnote}{changes}
+	\fi
+	\RequirePackage{changes}
+\fi
 
 % THEOREM ENVIRONMENTS
 \newtheorem{definition}{Definition}[section]

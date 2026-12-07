@@ -1,15 +1,7 @@
 # Paper utilities
 
-LaTeX utilities for papers, maintained by Jacopo Massa. Copy one of the files
-below next to your main `.tex` file and rename it `paper-utils.sty`.
-
-| Variant | Includes |
-| --- | --- |
-| [Light](packages/paper-utils-light.sty) | Configured biblatex, siunitx, caption and cleveref; Inconsolata; code environments; `\cd`, `\verbcomment`, `\fncd`, `\pptext`, `\diam`, `\ie`, `\eg` |
-| [Full](packages/paper-utils-full.sty) | Everything in light, plus theorem environments, `\framedbox`, changes and todonotes |
-
-Both declare the same package name. To switch variants, replace `paper-utils.sty`
-and keep `\usepackage{paper-utils}` unchanged. Load only one variant per document.
+LaTeX utilities for papers, maintained by Jacopo Massa. Copy
+[paper-utils.sty](paper-utils.sty) next to your main `.tex` file.
 
 ```latex
 \documentclass{article}
@@ -35,20 +27,49 @@ Pass options in the optional argument of `\usepackage`:
 ]{paper-utils}
 ```
 
-| Option | Default | Available in | Purpose |
-| --- | --- | --- | --- |
-| `language` | `english` | Both | Language loaded by babel |
-| `verbatim` | `true` | Both | Enable plain code environments through fvextra |
-| `minted` | `false` | Both | Enable highlighted Prolog environments; overrides verbatim |
-| `gobble` | `0` | Both | Number of leading characters removed from each code line |
-| `tabsize` | `4` | Both | Display width of tabs in code |
-| `box-border` | `black` | Full only | Border colour for `\framedbox` |
-| `box-background` | `white` | Full only | Background colour for `\framedbox` |
+| Option | Default | Purpose |
+| --- | --- | --- |
+| `language` | `english` | Language loaded by babel |
+| `verbatim` | `true` | Enable plain code environments through fvextra |
+| `minted` | `false` | Enable highlighted Prolog environments; overrides verbatim |
+| `gobble` | `0` | Number of leading characters removed from each code line |
+| `tabsize` | `4` | Display width of tabs in code |
+| `box-border` | `black` | Border colour for `\framedbox` |
+| `box-background` | `white` | Background colour for `\framedbox` |
+| `biblatex` | `true` | Load biblatex with the default bibliography settings |
+| `acro` | `true` | Enable acronyms and title-case commands |
+| `changes` | `true` | Load revision commands |
+| `todonotes` | `true` | Load margin notes and the list of todos |
+| `caption` | `true` | Load caption with the default caption settings |
+| `acro-reset-level` | empty | Heading command that resets acronym usage |
+
+### Optional bibliography and acronyms
+
+Set either option to `false` to skip that feature. For example:
+
+```latex
+\usepackage[biblatex=false,acro=false]{paper-utils}
+```
+
+With `biblatex=false`, you can load your own bibliography package or
+configure biblatex separately. With `acro=false`, `paper-utils` skips
+acro, its title-case commands and the reset configured by `acro-reset-level`.
+
+### Acronyms
+
+Declare your acronyms with `\DeclareAcronym` and use them with `\ac`.
+Automatic resets are off by default. To reset acronym usage before each
+section so that the next use takes the first-use form again, set
+`acro-reset-level=section`:
+
+```latex
+\usepackage[acro-reset-level=section]{paper-utils}
+```
 
 ### `language`
 
 Use a babel language name, such as `english`, `british` or `italian`.
-The package loads babel after biblatex. This controls language-dependent behaviour
+The package loads babel after biblatex when biblatex is enabled. This controls language-dependent behaviour
 such as hyphenation, automatic headings and bibliography strings; it does not
 translate your text.
 
@@ -116,7 +137,7 @@ For input with one extra leading tab, this removes that tab and displays
 remaining tabs with width four. Like `gobble`, the setting applies to both code
 environments and both backends. Neither option affects inline `\verb` or `\texttt`.
 
-### `box-border` and `box-background` (full only)
+### `box-border` and `box-background`
 
 These options set the two colours passed to `\fcolorbox`: border first,
 background second. Defaults are `black` and `white`. Set either independently;
@@ -136,8 +157,7 @@ there is no automatic tint, and the text colour is unchanged.
 This uses the same colours as `\fcolorbox{babyblueeyes}{aliceblue}`.
 Values accept xcolor colour names or expressions such as `blue!60!black`.
 Custom names must be defined before the first `\framedbox`, as above.
-Both options affect every framed box. The light variant defines neither
-these options nor `\framedbox`. These replace the former `box-color` option.
+Both options affect every framed box. These replace the former `box-color` option.
 
 ## Fonts, bibliography and editing
 
@@ -150,41 +170,45 @@ citations. Set your bibliography file with `\addbibresource` and print it with
 `\printbibliography`. Load paper-utils after other packages that must precede
 cleveref.
 
-Both variants load caption with smaller text, bold labels and left alignment,
+With `caption=true`, the package loads caption with smaller text, bold labels and left alignment,
 including single-line captions. Change these settings with `\captionsetup{...}`
 after loading paper-utils. If caption was already loaded, the options passed by
 paper-utils do not change its existing settings; use `\captionsetup` explicitly.
 
-The full variant defines `definition`, `lemma`, `theorem`, `proposition` and
+The package defines `definition`, `lemma`, `theorem`, `proposition` and
 `corollary`, sharing a counter that resets in each section. Do not redefine these
 environments in your document.
 
 For notes, use `\todo{Note}`, `\todo[inline]{Note}` and `\listoftodos`.
 For revisions, use changes commands and define authors with `\definechangesauthor`.
-Options for these dependencies must be passed before loading paper-utils:
+Use `changes=false`, `todonotes=false` or `caption=false` to skip loading
+the corresponding package. With `todonotes=false` and `changes=true`,
+revision comments use footnotes. To hide revisions or notes while keeping
+their commands available, pass these options before loading paper-utils:
 
 ```latex
 \PassOptionsToPackage{final}{changes}     % Accept revisions in the output
 \PassOptionsToPackage{disable}{todonotes} % Hide notes
-\usepackage{paper-utils}                 % Full variant
+\usepackage{paper-utils}
 ```
 
 ## Examples
 
 Each file in `examples/` is a separate document:
 
-| Example | Covers | Variant |
-| --- | --- | --- |
-| [biblatex](examples/biblatex.tex) | Citations and bibliography | Either |
-| [commands](examples/commands.tex) | Commands, units, references, theorems and framed text | Full |
-| [changes](examples/changes.tex) | Additions, deletions, replacements and comments | Full |
-| [todo-notes](examples/todo-notes.tex) | Margin notes, inline notes and a list of todos | Full |
-| [verbatim](examples/verbatim.tex) | Plain code and numbered lines | Either |
-| [minted](examples/minted.tex) | Highlighted Prolog code | Either |
+| Example | Covers |
+| --- | --- |
+| [acro](examples/acro.tex) | Acronym forms, indefinite articles, section resets and acronym list |
+| [biblatex](examples/biblatex.tex) | Citations and bibliography |
+| [commands](examples/commands.tex) | Commands, units, references, theorems and framed text |
+| [changes](examples/changes.tex) | Additions, deletions, replacements and comments |
+| [todo-notes](examples/todo-notes.tex) | Margin notes, inline notes and a list of todos |
+| [verbatim](examples/verbatim.tex) | Plain code and numbered lines |
+| [minted](examples/minted.tex) | Highlighted Prolog code |
 
-`examples/paper-utils.sty` links to the full variant, so changes to that package
+`examples/paper-utils.sty` links to the package in the repository root, so changes to that package
 apply to the examples immediately. If your checkout does not preserve symlinks,
-copy `packages/paper-utils-full.sty` to `examples/paper-utils.sty` instead.
+copy the root `paper-utils.sty` to `examples/paper-utils.sty` instead.
 Compile from `examples/`, for example with XeLaTeX:
 
 ```sh
