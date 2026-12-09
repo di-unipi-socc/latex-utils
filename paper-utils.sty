@@ -17,7 +17,9 @@
 \DeclareStringOption[black]{box/border}
 \DeclareStringOption[white]{box/background}
 \DeclareStringOption{acro/reset-level}
-\ProcessKeyvalOptions*
+% Read package-local options without expanding their values.
+\ExpandArgs{nv}\kvsetkeys{paperutils}{@raw@opt@paper-utils.sty}
+\AtEndOfPackage{\let\@unprocessedoptions\relax}
 
 \expandafter\let\expandafter\paperutils@codegobble\csname paperutils@code/gobble\endcsname
 \expandafter\let\expandafter\paperutils@codetabsize\csname paperutils@code/tabsize\endcsname
@@ -41,7 +43,7 @@
 \fi
 \RequirePackage{xspace}
 
-\PassOptionsToPackage{usenames, dvipsnames, svgnames, x11names}{xcolor}
+\PassOptionsToPackage{dvipsnames, svgnames, x11names}{xcolor}
 \RequirePackage{xcolor}
 
 \ifpaperutils@biblatex
