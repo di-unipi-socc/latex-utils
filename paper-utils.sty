@@ -1,5 +1,5 @@
-\NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{paper-utils}[2026/12/07 v1.1.0 LaTeX paper utilities (Jacopo Massa)]
+\NeedsTeXFormat{LaTeX2e}[2026-06-01]
+\ProvidesPackage{paper-utils}[2026/12/07 v1.1.1 LaTeX paper utilities (Jacopo Massa)]
 
 \RequirePackage{kvoptions}
 \SetupKeyvalOptions{family=paperutils,prefix=paperutils@}
@@ -86,6 +86,7 @@
 	\RequirePackage{caption}
 \fi
 
+\RequirePackage{amsthm}
 \RequirePackage{hyperref}
 \PassOptionsToPackage{capitalise, noabbrev}{cleveref}
 \RequirePackage{cleveref}
@@ -131,8 +132,6 @@
 	\fi
 \fi
 
-\RequirePackage{amsthm}
-\RequirePackage{aliascnt}
 \ifpaperutils@changes
 	\ifpaperutils@todonotes
 	\else
@@ -145,21 +144,10 @@
 % THEOREM ENVIRONMENTS
 \newtheorem{definition}{Definition}[section]
 
-\newaliascnt{lemma}{definition}
-\newtheorem{lemma}[lemma]{Lemma}
-\aliascntresetthe{lemma}
-
-\newaliascnt{theorem}{definition}
-\newtheorem{theorem}[theorem]{Theorem}
-\aliascntresetthe{theorem}
-
-\newaliascnt{proposition}{definition}
-\newtheorem{proposition}[proposition]{Proposition}
-\aliascntresetthe{proposition}
-
-\newaliascnt{corollary}{definition}
-\newtheorem{corollary}[corollary]{Corollary}
-\aliascntresetthe{corollary}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollary}[definition]{Corollary}
 
 % Framed text with independently configurable border and background colours.
 \newcommand{\framedbox}[1]{%
